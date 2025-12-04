@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manual Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-white">
+<div class="flex min-h-screen w-full">
+<!-- SideNavBar -->
+<aside class="flex w-64 flex-col border-r border-gray-200 dark:border-gray-800 bg-white dark:bg-background-dark p-4">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3 px-2 py-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAldg1RwX0-9fIiT4JiqK8BXzG-zNY2vegYmC2xS6QYLTvDdJwjJ6sV3YpuuAzVp2EDAzKAhaXtYbmRju9rBE2UzpOsCW5f5mKCa8j1s0N_dujvDaLyCguKbCHy1bKjIhok230qtwZcwqh99Zf3dUlH099Rv-Ne2w1avUXkGHdm1AYP-QU1YBQswOWjoaNshkDANuToJBdesX27SRCicMHnCTsIzvWJy8aY-0LN56jjANqcUiiz5SEoFZwwRVnT5lEj-9ENwXW_itu5");'></div>
+<div class="flex flex-col">
+<h1 class="text-gray-900 dark:text-white text-base font-medium leading-normal">Elena Romanova</h1>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">elena.r@example.com</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 dark:text-gray-300 rounded hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined text-gray-900 dark:text-white">home</span>
+<p class="text-gray-900 dark:text-white text-sm font-medium leading-normal">Home</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded bg-primary/20 dark:bg-primary/30" href="#">
+<span class="material-symbols-outlined text-primary">check_box</span>
+<p class="text-primary text-sm font-medium leading-normal">My Tasks</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 dark:text-gray-300 rounded hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined text-gray-900 dark:text-white">folder</span>
+<p class="text-gray-900 dark:text-white text-sm font-medium leading-normal">Projects</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 dark:text-gray-300 rounded hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined text-gray-900 dark:text-white">group</span>
+<p class="text-gray-900 dark:text-white text-sm font-medium leading-normal">Team</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 dark:text-gray-300 rounded hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined text-gray-900 dark:text-white">bar_chart</span>
+<p class="text-gray-900 dark:text-white text-sm font-medium leading-normal">Analytics</p>
+</a>
+</nav>
+</div>
+<div class="mt-auto flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 dark:text-gray-300 rounded hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined text-gray-900 dark:text-white">settings</span>
+<p class="text-gray-900 dark:text-white text-sm font-medium leading-normal">Settings</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 dark:text-gray-300 rounded hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined text-gray-900 dark:text-white">help_center</span>
+<p class="text-gray-900 dark:text-white text-sm font-medium leading-normal">Help Center</p>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-8 overflow-auto">
+<div class="max-w-7xl mx-auto">
+<!-- PageHeading -->
+<header class="flex flex-wrap justify-between items-center gap-4 mb-8">
+<h1 class="text-gray-900 dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">My Workspace</h1>
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</button>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+<span class="truncate">Generate Report</span>
+</button>
+</div>
+</header>
+<!-- Stats -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+<div class="flex flex-col gap-2 rounded-lg p-6 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+<p class="text-gray-600 dark:text-gray-300 text-base font-medium leading-normal">Tasks Due Today</p>
+<p class="text-gray-900 dark:text-white tracking-tight text-4xl font-bold leading-tight">12</p>
+<p class="text-green-600 dark:text-green-500 text-sm font-medium leading-normal">+2% from yesterday</p>
+</div>
+<div class="flex flex-col gap-2 rounded-lg p-6 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+<p class="text-gray-600 dark:text-gray-300 text-base font-medium leading-normal">Pending Projects</p>
+<p class="text-gray-900 dark:text-white tracking-tight text-4xl font-bold leading-tight">5</p>
+<p class="text-green-600 dark:text-green-500 text-sm font-medium leading-normal">+5% from last week</p>
+</div>
+<div class="flex flex-col gap-2 rounded-lg p-6 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+<p class="text-gray-600 dark:text-gray-300 text-base font-medium leading-normal">Completion Rate</p>
+<div class="flex items-center gap-4">
+<p class="text-gray-900 dark:text-white tracking-tight text-4xl font-bold leading-tight">82%</p>
+<p class="text-green-600 dark:text-green-500 text-sm font-medium leading-normal">+1.5% from last week</p>
+</div>
+<div class="mt-2">
+<div class="rounded-full bg-gray-200 dark:bg-gray-700 h-2 w-full"><div class="h-2 rounded-full bg-primary" style="width: 82%;"></div></div>
+</div>
+</div>
+</section>
+<!-- Tabs -->
+<div class="w-full">
+<div class="border-b border-gray-200 dark:border-gray-700">
+<nav class="flex gap-8 -mb-px">
+<a class="flex items-center justify-center border-b-[3px] border-b-primary text-primary pb-[13px] pt-4 px-1" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">List View</p>
+</a>
+<a class="flex items-center justify-center border-b-[3px] border-b-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:border-gray-300 dark:hover:border-gray-600 pb-[13px] pt-4 px-1" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Kanban</p>
+</a>
+</nav>
+</div>
+<!-- Table for List View -->
+<div class="mt-6 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left">
+<thead class="bg-gray-50 dark:bg-gray-900/50 text-xs text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+<tr>
+<th class="p-4" scope="col"><input class="rounded border-gray-300 dark:border-gray-600 text-primary focus:ring-primary dark:bg-gray-700" type="checkbox"/></th>
+<th class="px-6 py-3" scope="col">Task Name</th>
+<th class="px-6 py-3" scope="col">Project</th>
+<th class="px-6 py-3" scope="col">Due Date</th>
+<th class="px-6 py-3" scope="col">Status</th>
+<th class="px-6 py-3" scope="col">Assignees</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+<td class="w-4 p-4"><input class="rounded border-gray-300 dark:border-gray-600 text-primary focus:ring-primary dark:bg-gray-700" type="checkbox"/></td>
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">Design new landing page</td>
+<td class="px-6 py-4"><span class="bg-primary/20 text-primary text-xs font-medium px-2.5 py-0.5 rounded-full">Website Redesign</span></td>
+<td class="px-6 py-4">2024-08-15</td>
+<td class="px-6 py-4"><span class="bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-300 text-xs font-medium px-2.5 py-0.5 rounded-full">In Progress</span></td>
+<td class="px-6 py-4">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 border-2 border-white dark:border-gray-800 rounded-full" data-alt="Assignee A" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzOs63v7gh_yPSYaztNQPikVT8YkSxq01IRAOOCI4GY_nrNpS9YQ-3q6lIjgyIjJ-veD8Gcf7o94Dkg2pGoiIPXqYDnLyJMKmja5ujJFke8VapSxIbUo-Cl_0k8UKDFBiZdGXZ5BBoLWcs_DyKpPPyuzS7NqHY7kfdBEgMCuUJZ30XVTe--SWxjw7bOmMb3jvrBiC2nrgl9IsT0IGPkIOvpXZJlOCElvYfC0nsIjuufZDIAO0s40WMiYvtflRuFbGlsnvjmdBSpCWQ"/>
+<img class="w-8 h-8 border-2 border-white dark:border-gray-800 rounded-full" data-alt="Assignee B" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjAyMfuLXqR9f3oSCLMieL84O0gHH5pa2vJpo-EQ_HYvwvvYyLYvHsE9mgXb-EvcauSpOtFTFBWm0dKwI8lqequ-ITVVlkgVsMvl19iopp4EicU08vs4lDB6WRYLOk8k3MyMFGG8JFMjIyZ1alT-dKcLKEh8OeX1x1v0V1FNH5wJ9ABSnqszJ01KMdiMRAi4BO9OkiyBem5dO5m_-UZIE7dXFqoUZWmhY1nopTBQCxt7uEYuTRLyT5pXfdyEsDclMr1zrgH62nd_lr"/>
+</div>
+</td>
+</tr>
+<tr class="border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+<td class="w-4 p-4"><input class="rounded border-gray-300 dark:border-gray-600 text-primary focus:ring-primary dark:bg-gray-700" type="checkbox"/></td>
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">Develop API endpoints</td>
+<td class="px-6 py-4"><span class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-300 text-xs font-medium px-2.5 py-0.5 rounded-full">Backend Infra</span></td>
+<td class="px-6 py-4">2024-08-20</td>
+<td class="px-6 py-4"><span class="bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-300 text-xs font-medium px-2.5 py-0.5 rounded-full">To Do</span></td>
+<td class="px-6 py-4">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 border-2 border-white dark:border-gray-800 rounded-full" data-alt="Assignee C" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATDMr8yceRTZkP523ILYdMheF8KxrtsJW2c7b2mlEb2FJ47jB0RKYD__MLxxmY7JZQ6KeqqHz5jFJA3UZDkGtqFXUWWpnrxdKRUZZjrGXWL_FG_R4WMLJqKOf1DB9zLwE1iCMxnvvjJ_1rK92HFuV8AMsjW_AfNhidOecS0GQL6wqZYYIXm2W3mGdooYe8BWEXpoctGL2OAiNJghVXhNRoEB9xOTpK2y52-zh76pG-nkUmDX1TWaCedrjq5pftoq_eCVJE0yFNdMOi"/>
+</div>
+</td>
+</tr>
+<tr class="border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+<td class="w-4 p-4"><input class="rounded border-gray-300 dark:border-gray-600 text-primary focus:ring-primary dark:bg-gray-700" type="checkbox"/></td>
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">User acceptance testing</td>
+<td class="px-6 py-4"><span class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-300 text-xs font-medium px-2.5 py-0.5 rounded-full">Q4 Release</span></td>
+<td class="px-6 py-4">2024-09-01</td>
+<td class="px-6 py-4"><span class="bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-300 text-xs font-medium px-2.5 py-0.5 rounded-full">To Do</span></td>
+<td class="px-6 py-4">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 border-2 border-white dark:border-gray-800 rounded-full" data-alt="Assignee A" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPRPhZHbzukyEYAP399X6UzpRyWiKIBC8-rg5zUEPUnI44ef9ekwAFDdqF3xdVE5VR-Svz1qyod48Byvc3Tros8M0fCyFTouGlZDtKmJYGjy2oKd0iAkpZlhL3QxgI22C_Rl6Gbfm-kTHVHpdpMi2rh2nO1DQ6-_ICx3J9sdS1QL9Nzlujsb1rgETHuAVRv-XCjbzUNfsJYbgu28v7lkfiMqOmFYA5SDr1U4Xkx8Ju5zTzL1WR0jtXzAXKx_b5KafW_wlpllwK-nAN"/>
+<img class="w-8 h-8 border-2 border-white dark:border-gray-800 rounded-full" data-alt="Assignee B" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLu0bWBbLmxVyc3449WNetbaZjfuXsfU18y7RHXYZP8QV7iLUYH8R08rpTQyN5hKM2K68huUBQ9OsKBK4vk3xWtqUlcFnXvKmsEY2tzmATTPQCRRrjK0txrudGQxtsE1ZTDRi5X53X4wYOiiZ_4vgBP24xmiwQ07MB_KsEwWIbQcoMUgzko2hXpiZ71X1jJS8esiFrlfalLZJo716fKLTsd9Y_atiUn2zT75Di2hdDQcINSz_fRvlxawJddQr8nUVELYSiLyv4jpm-"/>
+<img class="w-8 h-8 border-2 border-white dark:border-gray-800 rounded-full" data-alt="Assignee C" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-XjJHwvxyxtUDNqhORkNijpLct2aEOmhZGmpx_NJ2dcidROMTvkeeONPgQO8uoj-Buq8gePgxuHk0reFa63bmNYU7aaCIMl9uAavhFjHq-BZBOs2mj-dSoPW9Y_WJB26MHyMK47lM2o1_yQOqmwMiMmg47Zk0Tr2iCyei0ql-Tx4Ys2bg3VDzbsXKcS-DfFtzfLr9MYQyQ6J2xdjbyHG-hhvlMhxN3NamQ6nYJYNEV8JOMSVfV0HDjIfGsEOpMtQXUkHhTI5x3evN"/>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50">
+<td class="w-4 p-4"><input class="rounded border-gray-300 dark:border-gray-600 text-primary focus:ring-primary dark:bg-gray-700" type="checkbox"/></td>
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">Write documentation</td>
+<td class="px-6 py-4"><span class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-300 text-xs font-medium px-2.5 py-0.5 rounded-full">Backend Infra</span></td>
+<td class="px-6 py-4">2024-08-25</td>
+<td class="px-6 py-4"><span class="bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-gray-300 text-xs font-medium px-2.5 py-0.5 rounded-full">Done</span></td>
+<td class="px-6 py-4">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 border-2 border-white dark:border-gray-800 rounded-full" data-alt="Assignee C" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6Xxndx7bPqMZYZZEruQK4nauqoCpBLoNe21XYm7dab7FSznsKQyXbn2mJbWoRlsnvYq93mnDtY6ZTrUMECxk5edxUHe2VcGvV9yuOAvBb3bcyhxQeAV4cQt8z_u2VqT9CgDOnr_sbxl5uYNuTgQ6UrxOFhk-oPr12DiiCHrP0xTjp5MXeTo95nXUEH6srZYkwxZrtGOBMihjom5Yeug7vmqu8-7x5XBGYsW2gZmcdsIRFkDjYPftjuJUCx7jMcmd14lnGbYcG3k-A"/>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

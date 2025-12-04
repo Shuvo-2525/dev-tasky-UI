@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Chat Interaction</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-display">
+<div class="relative flex h-screen min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-hidden">
+<div class="flex h-full w-full">
+<!-- SideNavBar -->
+<aside class="flex h-full w-64 shrink-0 flex-col border-r border-gray-200 dark:border-gray-800 bg-white dark:bg-background-dark p-4">
+<div class="flex h-full min-h-[700px] flex-col justify-between">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3 px-2 py-1">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar image" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDY_Dw4NFKYv1wk4mYwXvYhaL1Ja5vIQ0jytrgQQztRAGJVREqtwUNA-eJIB672IV0Jjjvl8IZPea27xi8tzKE3H8ZaebW7mxUP3AIKfAm5EZJUyGHdDUQiXeGtV0HoRGmrSFJA_0kmRxMW3mp_HEUin6Bue7SbRYRG0MjEhlV5TnylSdOs2aeH1zg5yM1LlgAgZyr4W5yUHFY6_uOVcQeYFJ4neDTQ8wTLdNCtrhFiKBvFNLJfnJVJmqrm5q0rNKy0-96sPx1wzcaL");'></div>
+<div class="flex flex-col">
+<h1 class="text-gray-900 dark:text-white text-base font-medium leading-normal">Eleanor Rigby</h1>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">eleanor.r@example.com</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 pt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined">home</span>
+<p class="text-sm font-medium leading-normal">Home</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined">check_circle</span>
+<p class="text-sm font-medium leading-normal">My Tasks</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined">inbox</span>
+<p class="text-sm font-medium leading-normal">Inbox</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+<p class="text-sm font-medium leading-normal">Chat</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<p class="text-sm font-medium leading-normal">Analytics</p>
+</a>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined">logout</span>
+<p class="text-sm font-medium leading-normal">Log out</p>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Chat Area -->
+<main class="flex flex-1 flex-col h-full overflow-hidden">
+<div class="flex flex-col h-full max-w-4xl mx-auto w-full p-4">
+<!-- Page Heading -->
+<header class="flex flex-wrap justify-between gap-3 p-4">
+<div class="flex min-w-72 flex-col gap-2">
+<p class="text-gray-900 dark:text-white text-3xl font-bold leading-tight tracking-tighter">Tasky AI</p>
+<p class="text-gray-500 dark:text-gray-400 text-base font-normal leading-normal">How can I help you manage your tasks today?</p>
+</div>
+</header>
+<!-- Chat Messages -->
+<div class="flex-1 overflow-y-auto p-4 space-y-8">
+<!-- User Message -->
+<div class="flex items-end gap-3 justify-end">
+<div class="flex flex-1 flex-col gap-1 items-end">
+<p class="text-gray-500 dark:text-gray-400 text-[13px] font-normal leading-normal max-w-lg text-right">You</p>
+<p class="text-base font-normal leading-normal flex max-w-lg rounded-xl px-4 py-3 bg-primary text-white">
+                                    Add a meeting with Shuvo about website development for tomorrow at 10 AM.
+                                </p>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 shrink-0" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDpUVooBMS3XISXsRxLl9jTK4V6R1I3YRm9vv3RbypPO_Q7XcsHrGWd0dhHfm_Ys1m-4NvKl6zf3ZNABbm42u6w2U1PNeENe3BoRGVAB2eeYVFCJR-lAkn7Txa5pw403uTDzqDJVEDKMTC5jPmzbloq047icMsxkwvvHBya-_YQJGleMphCUc9lL4sW9BZqigaCzKHq63ou8Lr2Hoh06lpDOZL_fCB9UCKwnFRpJnsDdiWGGl_kgNPP74lQFc09nZAmEbVj1wdu2MT3");'></div>
+</div>
+<!-- AI Response with Task Card -->
+<div class="flex items-end gap-3">
+<div class="flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full w-10 h-10 shrink-0 text-gray-700 dark:text-gray-200">
+<span class="material-symbols-outlined">smart_toy</span>
+</div>
+<div class="flex flex-1 flex-col gap-1 items-start">
+<p class="text-gray-500 dark:text-gray-400 text-[13px] font-normal leading-normal max-w-lg">Tasky AI</p>
+<div class="flex max-w-lg flex-col gap-3 rounded-xl p-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-700">
+<p class="text-base font-normal leading-normal">
+                                        Done. I've scheduled the meeting with Shuvo for tomorrow (Oct 24th) at 10:00 AM. I also created a new project called "Website Dev".
+                                    </p>
+<!-- Embedded Task Card -->
+<div class="flex items-center gap-4 bg-background-light dark:bg-background-dark p-3 rounded-lg border border-gray-200 dark:border-gray-700 justify-between hover:bg-gray-200/50 dark:hover:bg-gray-900/50 cursor-pointer transition-colors">
+<div class="flex items-center gap-4">
+<div class="text-gray-700 dark:text-gray-200 flex items-center justify-center rounded-lg bg-gray-200 dark:bg-gray-700 shrink-0 size-10">
+<span class="material-symbols-outlined">calendar_today</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-gray-900 dark:text-white text-base font-medium leading-normal line-clamp-1">Meeting with Shuvo</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal line-clamp-2">Oct 24, 10:00 AM</p>
+</div>
+</div>
+<div class="shrink-0">
+<div class="flex items-center justify-center rounded-full bg-orange-100 dark:bg-orange-900/50 px-3 py-1">
+<p class="text-orange-600 dark:text-orange-400 text-xs font-medium">To Do</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Chat Input -->
+<div class="p-4 mt-auto">
+<div class="relative">
+<input class="w-full rounded-lg border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-primary pl-4 pr-12 py-3" placeholder="Message Tasky AI..." type="text"/>
+<button class="absolute inset-y-0 right-0 flex items-center justify-center size-12 text-gray-500 hover:text-primary dark:hover:text-primary-300 transition-colors">
+<span class="material-symbols-outlined text-2xl">send</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

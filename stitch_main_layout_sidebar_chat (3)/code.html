@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Report Generation Modal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#3B82F6",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+              "content-light": "#ffffff",
+              "content-dark": "#182431",
+              "text-light": "#111827",
+              "text-dark": "#f9fafb",
+              "text-secondary-light": "#6b7281",
+              "text-secondary-dark": "#9ca3af",
+              "border-light": "#e5e7eb",
+              "border-dark": "#374151"
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "1.5rem", "xl": "2rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="font-display">
+<div class="relative flex min-h-screen w-full flex-col items-center justify-center bg-background-light dark:bg-background-dark p-4 sm:p-6 lg:p-8">
+<!-- Backdrop -->
+<div class="absolute inset-0 bg-gray-900/30 dark:bg-black/50"></div>
+<!-- Modal Dialog -->
+<div class="relative w-full max-w-2xl rounded-lg bg-content-light dark:bg-content-dark shadow-2xl">
+<div class="flex flex-col">
+<!-- Header -->
+<div class="flex items-start justify-between border-b border-border-light dark:border-border-dark p-6">
+<div>
+<p class="text-text-light dark:text-text-dark tracking-tight text-xl font-bold leading-tight">Export Progress Report</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal leading-normal mt-1">Select a date range and the content to include in your downloadable report.</p>
+</div>
+<button class="text-text-secondary-light dark:text-text-secondary-dark hover:text-text-light dark:hover:text-text-dark transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Body -->
+<div class="p-6 space-y-8">
+<!-- Date Range Picker section -->
+<div class="space-y-3">
+<p class="text-text-light dark:text-text-dark text-base font-semibold">Select Date Range</p>
+<div class="relative">
+<button class="flex w-full items-center justify-between rounded-md border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark px-4 py-2.5 text-left text-sm text-text-light dark:text-text-dark focus:outline-none focus:ring-2 focus:ring-primary/50">
+<span>December 5, 2023 - January 7, 2024</span>
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark text-lg">calendar_today</span>
+</button>
+<!-- Popover Content for Calendar -->
+<div class="absolute z-10 mt-2 w-auto origin-top-left rounded-lg border border-border-light dark:border-border-dark bg-content-light dark:bg-content-dark shadow-xl">
+<div class="flex flex-wrap items-start justify-center gap-6 p-4">
+<!-- Left Calendar -->
+<div class="flex min-w-72 max-w-[336px] flex-1 flex-col gap-0.5">
+<div class="flex items-center p-1 justify-between">
+<button class="text-text-secondary-light dark:text-text-secondary-dark hover:text-text-light dark:hover:text-text-dark">
+<span class="material-symbols-outlined flex size-10 items-center justify-center">chevron_left</span>
+</button>
+<p class="text-text-light dark:text-text-dark text-base font-bold leading-tight flex-1 text-center">December 2023</p>
+</div>
+<div class="grid grid-cols-7 text-center">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-[13px] font-bold leading-normal tracking-[0.015em] flex h-10 w-full items-center justify-center">S</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-[13px] font-bold leading-normal tracking-[0.015em] flex h-10 w-full items-center justify-center">M</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-[13px] font-bold leading-normal tracking-[0.015em] flex h-10 w-full items-center justify-center">T</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-[13px] font-bold leading-normal tracking-[0.015em] flex h-10 w-full items-center justify-center">W</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-[13px] font-bold leading-normal tracking-[0.015em] flex h-10 w-full items-center justify-center">T</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-[13px] font-bold leading-normal tracking-[0.015em] flex h-10 w-full items-center justify-center">F</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-[13px] font-bold leading-normal tracking-[0.015em] flex h-10 w-full items-center justify-center">S</p>
+<button class="h-10 w-full text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium leading-normal col-start-6">1</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">2</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">3</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">4</button>
+<button class="h-10 w-full text-white bg-primary/30 dark:bg-primary/40 rounded-l-full text-sm font-medium leading-normal">
+<div class="flex size-full items-center justify-center rounded-full bg-primary">5</div>
+</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">6</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">7</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">8</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">9</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">10</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">11</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">12</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">13</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">14</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">15</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">16</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">17</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">18</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">19</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">20</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">21</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">22</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">23</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">24</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">25</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">26</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">27</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">28</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">29</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">30</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">31</button>
+</div>
+</div>
+<!-- Right Calendar -->
+<div class="flex min-w-72 max-w-[336px] flex-1 flex-col gap-0.5">
+<div class="flex items-center p-1 justify-between">
+<p class="text-text-light dark:text-text-dark text-base font-bold leading-tight flex-1 text-center">January 2024</p>
+<button class="text-text-secondary-light dark:text-text-secondary-dark hover:text-text-light dark:hover:text-text-dark">
+<span class="material-symbols-outlined flex size-10 items-center justify-center">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-7 text-center">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-[13px] font-bold leading-normal tracking-[0.015em] flex h-10 w-full items-center justify-center">S</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-[13px] font-bold leading-normal tracking-[0.015em] flex h-10 w-full items-center justify-center">M</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-[13px] font-bold leading-normal tracking-[0.015em] flex h-10 w-full items-center justify-center">T</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-[13px] font-bold leading-normal tracking-[0.015em] flex h-10 w-full items-center justify-center">W</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-[13px] font-bold leading-normal tracking-[0.015em] flex h-10 w-full items-center justify-center">T</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-[13px] font-bold leading-normal tracking-[0.015em] flex h-10 w-full items-center justify-center">F</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-[13px] font-bold leading-normal tracking-[0.015em] flex h-10 w-full items-center justify-center">S</p>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal col-start-2">1</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">2</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">3</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">4</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">5</button>
+<button class="h-10 w-full bg-primary/20 dark:bg-primary/30 text-text-light dark:text-text-dark text-sm font-medium leading-normal">6</button>
+<button class="h-10 w-full text-white bg-primary/30 dark:bg-primary/40 rounded-r-full text-sm font-medium leading-normal">
+<div class="flex size-full items-center justify-center rounded-full bg-primary">7</div>
+</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">8</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">9</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">10</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">11</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">12</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">13</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">14</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">15</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">16</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">17</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">18</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">19</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">20</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">21</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">22</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">23</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">24</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">25</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">26</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">27</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">28</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">29</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">30</button>
+<button class="h-10 w-full text-text-light dark:text-text-dark text-sm font-medium leading-normal">31</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Report Content section -->
+<div class="space-y-3">
+<p class="text-text-light dark:text-text-dark text-base font-semibold">Report Content</p>
+<div class="space-y-1">
+<label class="flex cursor-pointer items-center gap-x-3 rounded-md p-3 hover:bg-background-light dark:hover:bg-background-dark">
+<input checked="" class="h-5 w-5 rounded border-border-light dark:border-border-dark bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-2 focus:ring-offset-0 focus:ring-primary/50 dark:focus:ring-offset-content-dark" type="checkbox"/>
+<p class="text-text-light dark:text-text-dark text-sm font-medium leading-normal">Include Completed Tasks</p>
+</label>
+<label class="flex cursor-pointer items-center gap-x-3 rounded-md p-3 hover:bg-background-light dark:hover:bg-background-dark">
+<input checked="" class="h-5 w-5 rounded border-border-light dark:border-border-dark bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-2 focus:ring-offset-0 focus:ring-primary/50 dark:focus:ring-offset-content-dark" type="checkbox"/>
+<p class="text-text-light dark:text-text-dark text-sm font-medium leading-normal">Include Pending Tasks</p>
+</label>
+<label class="flex cursor-pointer items-center gap-x-3 rounded-md p-3 hover:bg-background-light dark:hover:bg-background-dark">
+<input checked="" class="h-5 w-5 rounded border-border-light dark:border-border-dark bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-2 focus:ring-offset-0 focus:ring-primary/50 dark:focus:ring-offset-content-dark" type="checkbox"/>
+<p class="text-text-light dark:text-text-dark text-sm font-medium leading-normal">Include AI-Generated Project Summary</p>
+</label>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="flex flex-col sm:flex-row-reverse gap-3 border-t border-border-light dark:border-border-dark p-6 bg-background-light dark:bg-content-dark/50 rounded-b-lg">
+<button class="flex w-full sm:w-auto min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-11 px-6 bg-primary text-white text-sm font-bold leading-normal tracking-wide transition-colors hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-content-dark">
+<span class="truncate">Download PDF</span>
+</button>
+<button class="flex w-full sm:w-auto min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-11 px-6 bg-transparent text-text-secondary-light dark:text-text-secondary-dark text-sm font-bold leading-normal tracking-wide hover:bg-gray-500/10 dark:hover:bg-white/10 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-400 dark:focus:ring-gray-500 focus:ring-offset-2 dark:focus:ring-offset-content-dark">
+<span class="truncate">Cancel</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</body></html>
